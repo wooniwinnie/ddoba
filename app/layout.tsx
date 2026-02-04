@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Navbar } from "./_components/HEADER/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +26,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white  text-gray-900`}
       >
-        {children}
+        <div className="max-w-screen-xl mx-auto">
+          <Navbar />
+          <main className=" min-h-screen">{children}</main>
+          <footer className=" py-10 text-center text-gray-400 text-sm">
+            &copy; 2024 헤어또바. All rights reserved.
+          </footer>
+        </div>
       </body>
     </html>
   );
